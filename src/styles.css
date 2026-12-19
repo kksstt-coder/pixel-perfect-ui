@@ -126,7 +126,7 @@
 body { margin: 0; font-family: Arial, Helvetica, sans-serif; }
 button { font: inherit; cursor: pointer; }
 button:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
-.market-screen { position: relative; width: 100%; max-width: 480px; min-height: 100svh; overflow: hidden; margin: auto; container-type: inline-size; background: var(--background); }
+.market-screen { position: relative; width: min(100vw, 480px); height: 100svh; overflow: hidden; margin: auto; container-type: inline-size; background: var(--background); }
 .market-background { padding: 3.4cqw 5cqw; filter: blur(4px); }
 .market-background h1 { margin: 0; font-size: 6cqw; font-weight: 700; }
 .market-subtitle { color: var(--muted-foreground); font-size: 3.6cqw; margin: 2cqw 0 6cqw; }
@@ -139,7 +139,7 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
 .balance-card p { color: var(--primary); margin-top: 1cqw; font-size: 4cqw; }
 .market-rate { text-align: right; color: var(--primary); border-top: 1px solid var(--separator); margin-top: 5cqw; padding-top: 5cqw; font-size: 3cqw; }
 .market-shade { position: absolute; inset: 0; background: var(--backdrop); }
-.trade-sheet { position: absolute; bottom: 0; inset-inline: 0; background: linear-gradient(to bottom, var(--sheet-top), var(--sheet) 7cqw); border-top: 1cqw solid var(--sheet-outline); border-radius: 6cqw 6cqw 0 0; padding: 6.1cqw 5.8cqw 6cqw; }
+.trade-sheet { position: absolute; bottom: 0; inset-inline: 0; height: 62.7%; display: grid; grid-template-rows: 1fr 10fr .3fr 4fr 17fr 5fr 13fr 5fr 12fr; row-gap: 3.2%; background: linear-gradient(to bottom, var(--sheet-top), var(--sheet) 7cqw); border-top: 1cqw solid var(--sheet-outline); border-radius: 6cqw 6cqw 0 0; padding: min(6.1cqw, 3svh) 5.8cqw min(6cqw, 3svh); }
 .sheet-grip { height: 1cqw; width: 27cqw; background: var(--separator); border-radius: 1cqw; margin: 0 auto 3cqw; }
 .asset-header { display: grid; grid-template-columns: 12.1cqw minmax(0,1fr) auto; gap: 4.4cqw; align-items: center; }
 .gold-logo { width: 12.1cqw; height: 10.4cqw; color: var(--gold-light); }
@@ -167,9 +167,15 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
 .continue-button { width: 100%; height: 13.4cqw; border-radius: 2.8cqw; border: 0; color: var(--primary-foreground); background: linear-gradient(110deg,var(--primary),var(--gold-light) 80%); font-size: 3.8cqw; font-weight: 700; }
 @media (min-width: 600px) {
   body { min-height: 100svh; display: grid; place-items: center; }
-  .market-screen { min-height: 947px; box-shadow: 0 0 80px var(--sheet); }
+  .market-screen { height: min(100svh, 947px); box-shadow: 0 0 80px var(--sheet); }
 }
-@media (max-height: 640px) and (max-width: 599px) { .market-screen { min-height: 165cqw; } }
+.trade-sheet > * { min-height: 0; }
+.trade-sheet .sheet-grip { height: 100%; margin: 0 auto; align-self: center; }
+.trade-sheet .sheet-divider { height: 100%; margin: 0; }
+.trade-sheet .time-title { margin: 0; align-self: center; }
+.trade-sheet .time-option { height: 100%; gap: min(1.5cqw, .7svh); }
+.trade-sheet .fee-row, .trade-sheet .available-row { margin: 0; }
+.trade-sheet .quantity-control, .trade-sheet .continue-button { height: 100%; }
 
 .dark {
   color-scheme: dark;
