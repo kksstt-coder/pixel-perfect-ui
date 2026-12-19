@@ -31,3 +31,4 @@ use the editor.
 
 ## Architecture
 - Keep this app on TanStack Start with the market interface at the index route; it is a presentation-only reference recreation, not a trading service.
+- Keep the reusable order sheet in `src/components/tether-gold-order.tsx` with an optional typed host callback; this separates UI responses from another platform's real order handling.
