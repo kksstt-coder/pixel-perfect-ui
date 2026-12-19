@@ -76,18 +76,18 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --background: oklch(0.12 0.025 280);
+  --foreground: oklch(0.98 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.77 0.113 88);
+  --primary-foreground: oklch(0.14 0.05 285);
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
   --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
+  --muted-foreground: oklch(0.47 0.025 285);
   --accent: oklch(0.968 0.007 247.896);
   --accent-foreground: oklch(0.208 0.042 265.755);
   --destructive: oklch(0.577 0.245 27.325);
@@ -109,6 +109,67 @@
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
 }
+
+:root {
+  --sheet: oklch(0.155 0.055 283);
+  --sheet-top: oklch(0.26 0.055 283);
+  --sheet-outline: oklch(0.32 0.06 283);
+  --surface: oklch(0.205 0.035 283);
+  --control: oklch(0.34 0.03 283);
+  --separator: oklch(0.28 0.033 283);
+  --gold-light: oklch(0.865 0.114 88);
+  --gold-text: oklch(0.795 0.076 86);
+  --positive: oklch(0.65 0.115 155);
+  --backdrop: oklch(0.105 0.018 280 / 74%);
+}
+
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+.market-screen { position: relative; width: 100%; max-width: 480px; min-height: 100svh; overflow: hidden; margin: auto; container-type: inline-size; background: var(--background); }
+.market-background { padding: 3.4cqw 5cqw; filter: blur(4px); }
+.market-background h1 { margin: 0; font-size: 6cqw; font-weight: 700; }
+.market-subtitle { color: var(--muted-foreground); font-size: 3.6cqw; margin: 2cqw 0 6cqw; }
+.market-tabs { display: flex; gap: 3cqw; font-size: 4cqw; text-align: center; }
+.market-tabs span { flex: 1; border: 1px solid var(--separator); border-radius: 3cqw; padding: 2cqw; }
+.market-tabs span:first-child { background: linear-gradient(110deg,var(--primary),var(--gold-light)); color: var(--primary-foreground); }
+.balance-card { margin-top: 6cqw; padding: 5cqw 6cqw; border: 1px solid var(--separator); border-radius: 3cqw; background: radial-gradient(ellipse at bottom left, var(--surface), transparent 70%); }
+.balance-card h2 { font-size: 4cqw; margin: 0 0 2cqw; }
+.balance-card strong { font-size: 7cqw; }
+.balance-card p { color: var(--primary); margin-top: 1cqw; font-size: 4cqw; }
+.market-rate { text-align: right; color: var(--primary); border-top: 1px solid var(--separator); margin-top: 5cqw; padding-top: 5cqw; font-size: 3cqw; }
+.market-shade { position: absolute; inset: 0; background: var(--backdrop); }
+.trade-sheet { position: absolute; bottom: 0; inset-inline: 0; background: linear-gradient(to bottom, var(--sheet-top), var(--sheet) 7cqw); border-top: 1cqw solid var(--sheet-outline); border-radius: 6cqw 6cqw 0 0; padding: 6.1cqw 5.8cqw 6cqw; }
+.sheet-grip { height: 1cqw; width: 27cqw; background: var(--separator); border-radius: 1cqw; margin: 0 auto 3cqw; }
+.asset-header { display: grid; grid-template-columns: 12.1cqw minmax(0,1fr) auto; gap: 4.4cqw; align-items: center; }
+.gold-logo { width: 12.1cqw; height: 10.4cqw; color: var(--gold-light); }
+.logo-ink { fill: var(--primary-foreground); }
+.asset-name h2 { font-size: 4.35cqw; font-weight: 400; margin: 0 0 1.25cqw; white-space: nowrap; }
+.asset-name p { font-size: 3.1cqw; color: var(--muted-foreground); margin: 0; }
+.asset-price { text-align: right; }
+.asset-price p { font-size: 4.35cqw; margin: 0 0 1.2cqw; white-space: nowrap; letter-spacing: .02cqw; }
+.asset-price span { color: var(--positive); font-size: 3.2cqw; display: flex; align-items: center; justify-content: flex-end; gap: 1.7cqw; }
+.asset-price i { width: 2.25cqw; height: 1.35cqw; background: var(--positive); border-radius: 1cqw .9cqw .6cqw .6cqw; position: relative; }
+.asset-price i::before { content: ''; position: absolute; width: 1.1cqw; height: .7cqw; left: .55cqw; top: -.55cqw; border-radius: 1cqw 1cqw 0 0; background: var(--muted-foreground); }
+.sheet-divider { height: .3cqw; background: var(--separator); margin: 4.8cqw 0 5cqw; }
+.time-title { font-size: 4.3cqw; font-weight: 400; margin: 0 0 3cqw; }
+.time-options { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4cqw; padding-right: 2.1cqw; }
+.time-option { height: 18.5cqw; border: 0; border-radius: 3.2cqw; background: var(--surface); color: var(--foreground); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.5cqw; }
+.time-option strong { font-size: 3.9cqw; font-weight: 600; }
+.time-option span { font-size: 2.6cqw; color: var(--muted-foreground); }
+.fee-row, .available-row { display: flex; justify-content: space-between; align-items: center; font-size: 3.75cqw; color: var(--muted-foreground); }
+.fee-row { margin: 6.7cqw 0 5cqw; }
+.fee-row span:last-child, .available-row span:last-child { color: var(--gold-text); }
+.quantity-control { height: 14.3cqw; display: flex; align-items: center; justify-content: space-between; padding: 0 4.7cqw; background: var(--surface); border-radius: 2.2cqw; }
+.quantity-control > span { font-size: 4.2cqw; }
+.quantity-control button { display: flex; align-items: center; justify-content: center; width: 4.9cqw; height: 5.2cqw; background: var(--control); color: var(--foreground); border: 0; border-radius: 1.3cqw; font-size: 4.5cqw; font-weight: 400; line-height: 1; }
+.available-row { margin: 4.7cqw 0 6.7cqw; }
+.continue-button { width: 100%; height: 13.4cqw; border-radius: 2.8cqw; border: 0; color: var(--primary-foreground); background: linear-gradient(110deg,var(--primary),var(--gold-light) 80%); font-size: 3.8cqw; font-weight: 700; }
+@media (min-width: 600px) {
+  body { min-height: 100svh; display: grid; place-items: center; }
+  .market-screen { min-height: 947px; box-shadow: 0 0 80px var(--sheet); }
+}
+@media (max-height: 640px) and (max-width: 599px) { .market-screen { min-height: 165cqw; } }
 
 .dark {
   color-scheme: dark;
